@@ -33,7 +33,17 @@ For local development, `DATABASE_URL` can also point at a local Postgres (`postg
 
 ## Editing the seeded articles
 
-Edit a post in `/admin`, or edit its file in `content/articles/` and run `npm run db:seed -- --force`. Without `--force`, the seed only fills posts whose body is still empty, so admin edits are never overwritten.
+Edit a post in `/admin`, or edit its file in `content/articles/` and run `npm run db:seed`. Each file's header holds the title, category, excerpt, focus keyword, SEO title and description, featured image and tags.
+
+The seed updates a post only when its body is empty or still matches a version the seed wrote before (`content/seeded-hashes.json` keeps a hash of each). Once a post is edited in the admin, the seed leaves it alone. Use `--force` to overwrite anyway.
+
+Inline graphics for the articles (checklists, charts, hero cards) are built from `content/article-images.json` with `python3 scripts/make-article-images.py`, which needs Pillow.
+
+## SEO
+
+Every post has a Rank Math-style SEO box in the editor: a 0 to 100 score with the same check groups (Basic SEO, Additional, Title Readability, Content Readability), a snippet preview, up to five focus keywords, advanced robots and canonical settings, schema type and social (Open Graph and Twitter) overrides. Pages output JSON-LD (Organization, WebSite, BreadcrumbList, WebPage and Article). Sitemaps follow Rank Math's layout at `/sitemap_index.xml`.
+
+`npm run seo:audit` scores every article and compares it with the original text. See `docs/seo-audit-report.md` for the latest report: all 24 posts score above 80, and the average went from 59 to 94.
 
 ## Importing the WordPress content (optional)
 
@@ -56,8 +66,10 @@ npm run import:wp -- ./wordpress-export.xml
 - `/blog`: all articles, paginated
 - `/category/[slug]`: articles in one category
 - `/[slug]`: an article (same URLs as WordPress). Old `/YYYY/MM/DD/slug` links redirect here.
-- `/admin`: post list, editor, publish/draft, categories, SEO fields (admins only)
-- `/sitemap.xml` and `/robots.txt`
+- `/tag/[slug]`: articles with one tag
+- `/admin`: a WordPress-style dashboard with posts, pages, media, comments, categories, tags, appearance (menus and widgets), users, tools (import and export), settings and SEO (redirects, titles, sitemap)
+- `/sign-in`, `/sign-in/lost-password` and `/sign-in/reset-password`
+- `/sitemap_index.xml` (with post, page, category and tag sitemaps) and `/robots.txt`. `/wp-admin`, `/wp-login.php` and `/sitemap.xml` redirect to their new homes.
 
 ## Deploying (Vercel)
 
@@ -72,6 +84,8 @@ The build itself doesn't need a database, so it succeeds even before the variabl
    | `BETTER_AUTH_SECRET` | A random string from `openssl rand -base64 32` |
    | `BETTER_AUTH_URL` | `https://golfpersonalities.com` |
    | `NEXT_PUBLIC_SITE_URL` | `https://golfpersonalities.com` |
+   | `RESEND_API_KEY` | A [Resend](https://resend.com) API key, used for "Lost your password?" emails |
+   | `EMAIL_FROM` | Optional sender, e.g. `Golf Personalities <no-reply@golfpersonalities.com>`. The domain must be verified in Resend. |
 
 3. Redeploy so the variables take effect.
 4. Deploy. When `DATABASE_URL` is set, Vercel's build (`npm run vercel-build`) applies any new migrations and runs the seed before `next build`. The seed only fills posts that are empty, so it never overwrites edits made in the admin.
@@ -94,3 +108,4 @@ The build itself doesn't need a database, so it succeeds even before the variabl
 | `npm run db:seed` | Seeds categories and the articles in `content/articles/` (`--force` overwrites) |
 | `npm run create-admin` | Creates or resets an admin user (reads the password from `ADMIN_PASSWORD` or prompts for it) |
 | `npm run import:wp` | Imports a WordPress `.sql` or `.xml` export |
+| `npm run seo:audit` | Scores every article and prints before/after scores (`-- --md file.md` writes a report) |
