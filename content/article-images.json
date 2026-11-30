@@ -612,5 +612,146 @@
   ],
   "numbered": false,
   "theme": "sand"
+ },
+ {
+  "file": "/wp-content/uploads/2026/11/golf-terms-shots.jpg",
+  "label": "Bad shots",
+  "title": "Funny golf terms for shots",
+  "items": [
+   "Worm burner",
+   "Duck hook",
+   "Banana ball",
+   "Chili dip",
+   "Shank",
+   "Skull"
+  ],
+  "numbered": false,
+  "theme": "green"
+ },
+ {
+  "file": "/wp-content/uploads/2026/11/golf-terms-scores.jpg",
+  "label": "Scores",
+  "title": "Golf slang for scores",
+  "items": [
+   "Snowman: an 8",
+   "Sandy: up and down from sand",
+   "Albatross: 3 under par",
+   "Condor: 4 under par"
+  ],
+  "numbered": false,
+  "theme": "fairway"
+ },
+ {
+  "file": "/wp-content/uploads/2026/11/golf-terms-players.jpg",
+  "label": "Players",
+  "title": "Golf slang for players",
+  "items": [
+   "Sandbagger",
+   "Hacker or duffer",
+   "Range rat",
+   "Lumberjack"
+  ],
+  "numbered": false,
+  "theme": "sand"
+ },
+ {
+  "file": "/wp-content/uploads/2026/11/golf-nicknames-list.jpg",
+  "label": "Famous nicknames",
+  "title": "10 famous golf nicknames",
+  "items": [
+   "The Golden Bear",
+   "The King",
+   "Tiger",
+   "The Big Easy",
+   "Lefty",
+   "The Great White Shark",
+   "The Black Knight",
+   "Super Mex",
+   "Slammin' Sammy",
+   "El Niño"
+  ],
+  "numbered": true,
+  "theme": "night"
+ },
+ {
+  "file": "/wp-content/uploads/2026/11/golf-nicknames-origins.jpg",
+  "label": "Origins",
+  "title": "Where golf nicknames come from",
+  "items": [
+   "Appearance",
+   "Playing style",
+   "Family and childhood",
+   "Media moments"
+  ],
+  "numbered": false,
+  "theme": "green"
+ },
+ {
+  "file": "/wp-content/uploads/2026/11/club-sets-hero.jpg",
+  "label": "Buying guide 2026",
+  "title": "10 best golf club sets",
+  "subtitle": "Beginner, improver, senior, junior and left-handed picks",
+  "theme": "night"
+ },
+ {
+  "file": "/wp-content/uploads/2026/11/club-sets-by-golfer.jpg",
+  "label": "Match the set",
+  "title": "Golf club sets by golfer",
+  "items": [
+   "Beginners: forgiving, lightweight packages",
+   "Improvers: game-improvement or premium box sets",
+   "Women: lighter shafts, higher lofts",
+   "Juniors: sized by height",
+   "Seniors: flexible shafts, more hybrids"
+  ],
+  "numbered": false,
+  "theme": "fairway"
+ },
+ {
+  "file": "/wp-content/uploads/2026/11/club-sets-checklist.jpg",
+  "label": "Checklist",
+  "title": "5 things to check in any set",
+  "items": [
+   "Shaft flex",
+   "Hybrids instead of long irons",
+   "Driver loft of 10.5 degrees or more",
+   "Stand bag or cart bag",
+   "How many clubs you need"
+  ],
+  "numbered": true,
+  "theme": "sand"
+ },
+ {
+  "file": "/wp-content/uploads/2026/11/wedges-beginner-lofts.jpg",
+  "label": "Beginner setup",
+  "title": "Which wedges do beginners need?",
+  "items": [
+   "Pitching wedge: from your iron set",
+   "Sand wedge: 54 to 56 degrees",
+   "Later: gap wedge, 50 to 52 degrees",
+   "Last: lob wedge, 58 to 60 degrees"
+  ],
+  "numbered": false,
+  "theme": "green"
+ },
+ {
+  "file": "/wp-content/uploads/2026/11/wedges-guide-hero.jpg",
+  "label": "Short game guide",
+  "title": "How to choose the best golf wedges",
+  "subtitle": "Loft, gapping, bounce, grind and grooves",
+  "theme": "fairway"
+ },
+ {
+  "file": "/wp-content/uploads/2026/11/wedges-lofts.jpg",
+  "label": "Loft chart",
+  "title": "The four types of wedge",
+  "items": [
+   "Pitching wedge: 43 to 47 degrees",
+   "Gap wedge: 48 to 52 degrees",
+   "Sand wedge: 54 to 56 degrees",
+   "Lob wedge: 58 to 62 degrees"
+  ],
+  "numbered": false,
+  "theme": "night"
  }
 ]
