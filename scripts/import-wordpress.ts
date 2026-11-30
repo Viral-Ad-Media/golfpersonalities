@@ -18,7 +18,7 @@ import { XMLParser } from "fast-xml-parser";
 import { db } from "../src/db";
 import { category, post, postCategory } from "../src/db/schema";
 import { makeExcerpt, relativizeSiteUrls, sanitizePostHtml } from "../src/lib/sanitize";
-import { cleanWpContent, elementorToHtml } from "./wp/content";
+import { cleanWpContent, elementorToHtml } from "../src/lib/wp-content";
 import { detectPrefix, readWpTables } from "./wp/sql";
 
 type Imported = {
