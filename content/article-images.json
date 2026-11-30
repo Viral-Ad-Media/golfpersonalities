@@ -452,5 +452,165 @@
   ],
   "numbered": false,
   "theme": "night"
+ },
+ {
+  "file": "/wp-content/uploads/2026/11/golf-gifts-budget.jpg",
+  "label": "Gift guide",
+  "title": "Golf gifts by budget",
+  "items": [
+   "Under $25: balls, towel, gloves, tees",
+   "$25 to $100: putting mat, headcovers, books",
+   "$100 to $300: rangefinder, GPS watch",
+   "$300+: launch monitor, push cart, clubs",
+   "Experiences: lessons, rounds, tickets"
+  ],
+  "theme": "green"
+ },
+ {
+  "file": "/wp-content/uploads/2026/11/golf-inventions-timeline.jpg",
+  "label": "Golf history",
+  "title": "Golf inventions timeline",
+  "items": [
+   "1600s: the feathery ball",
+   "1848: the gutta-percha ball",
+   "1898: the rubber-core ball",
+   "1899: wooden tee patented",
+   "1924-29: steel shafts approved",
+   "1932: Sarazen's sand wedge",
+   "1980s: metal woods",
+   "2000s: launch monitors"
+  ],
+  "theme": "sand"
+ },
+ {
+  "file": "/wp-content/uploads/2026/11/golf-inventions-impact.jpg",
+  "label": "Biggest impact",
+  "title": "The inventions that changed golf most",
+  "items": [
+   "The rubber-core ball",
+   "Steel shafts",
+   "The sand wedge",
+   "Metal woods",
+   "GPS and laser rangefinders"
+  ],
+  "theme": "green"
+ },
+ {
+  "file": "/wp-content/uploads/2026/11/mark-balls-hero.jpg",
+  "label": "Equipment tips",
+  "title": "Ways to Mark Your Golf Balls (and Why You Should)",
+  "subtitle": "Avoid penalties, find your ball faster, aim better",
+  "theme": "green"
+ },
+ {
+  "file": "/wp-content/uploads/2026/11/mark-balls-why.jpg",
+  "label": "Why mark it?",
+  "title": "4 reasons to mark your golf ball",
+  "items": [
+   "Identify it: wrong ball = 2-stroke penalty",
+   "Find it faster in the 3-minute search",
+   "Aim putts with a line",
+   "Make it unmistakably yours"
+  ],
+  "theme": "fairway"
+ },
+ {
+  "file": "/wp-content/uploads/2026/11/mark-balls-methods.jpg",
+  "label": "Methods",
+  "title": "5 ways to mark your ball",
+  "items": [
+   "Dots or initials",
+   "An alignment line",
+   "Stencil templates",
+   "Personalised printing",
+   "Coloured balls plus a mark"
+  ],
+  "theme": "sand"
+ },
+ {
+  "file": "/wp-content/uploads/2026/11/mark-balls-green.jpg",
+  "label": "On the green",
+  "title": "How to mark your ball on the green",
+  "items": [
+   "Place a marker behind the ball",
+   "Lift and clean the ball",
+   "Move the marker if it's in a line",
+   "Move it back before you putt"
+  ],
+  "theme": "night"
+ },
+ {
+  "file": "/wp-content/uploads/2026/11/push-cart-checklist.jpg",
+  "label": "Buyer's checklist",
+  "title": "7 features of the best golf push cart",
+  "items": [
+   "Compact folded size",
+   "Light weight (5-10 kg)",
+   "One-step fold",
+   "Foot brake",
+   "Large, quick-release wheels",
+   "Secure bag fit",
+   "Useful console and holders"
+  ],
+  "theme": "green"
+ },
+ {
+  "file": "/wp-content/uploads/2026/11/push-cart-budget.jpg",
+  "label": "Price guide",
+  "title": "What you get at each price",
+  "items": [
+   "Under $100: basic carts for flat courses",
+   "$150-$300: brake, compact fold, console",
+   "$300+: lightest frames, smallest folds",
+   "Electric: motor, battery, hands-free"
+  ],
+  "numbered": false,
+  "theme": "sand"
+ },
+ {
+  "file": "/wp-content/uploads/2026/11/training-aids-list.jpg",
+  "label": "Home practice",
+  "title": "7 golf training aids for home",
+  "items": [
+   "Putting mat",
+   "Alignment sticks",
+   "Practice net",
+   "Impact bag",
+   "Swing mirror",
+   "Tempo trainer",
+   "Launch monitor"
+  ],
+  "theme": "green"
+ },
+ {
+  "file": "/wp-content/uploads/2026/11/training-aids-plan.jpg",
+  "label": "15-minute plan",
+  "title": "A 15-minute home practice session",
+  "items": [
+   "2 min: tempo trainer warm-up",
+   "3 min: alignment stick setup checks",
+   "5 min: impact bag or net swings",
+   "5 min: putting mat challenge"
+  ],
+  "theme": "fairway"
+ },
+ {
+  "file": "/wp-content/uploads/2026/11/accessories-checklist.jpg",
+  "label": "Beginner checklist",
+  "title": "10 golf accessories to buy first",
+  "items": [
+   "Golf balls",
+   "Tees",
+   "Glove",
+   "Divot tool",
+   "Ball markers",
+   "Towel",
+   "Golf shoes",
+   "Stand bag",
+   "Weather gear",
+   "Sun protection"
+  ],
+  "numbered": false,
+  "theme": "sand"
  }
 ]
