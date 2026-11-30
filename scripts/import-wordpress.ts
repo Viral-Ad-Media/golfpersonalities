@@ -163,7 +163,7 @@ async function main() {
   let updated = 0;
 
   for (const p of imported) {
-    const content = sanitizePostHtml(p.content);
+    const content = sanitizePostHtml(p.content, { forceNofollow: true });
     for (const [, host] of content.matchAll(/href="https?:\/\/([^/"]+)/g)) externalHosts.set(host, (externalHosts.get(host) ?? 0) + 1);
 
     const values = {
