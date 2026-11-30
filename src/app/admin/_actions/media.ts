@@ -15,7 +15,7 @@ async function canEdit(id: number) {
   return s;
 }
 
-export async function updateMedia(id: number, _prev: { ok?: boolean; error?: string }, fd: FormData) {
+export async function updateMedia(id: number, _prev: { ok?: boolean; error?: string }, fd: FormData): Promise<{ ok?: boolean; error?: string }> {
   if (!(await canEdit(id))) return { error: "Sorry, you are not allowed to edit this item." };
   await db
     .update(media)

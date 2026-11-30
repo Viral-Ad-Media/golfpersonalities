@@ -90,12 +90,15 @@ export function PostEditor(props: Props) {
   );
 
   const touch = useCallback(() => setDirty(true), []);
-  useEffect(() => {
+  // After a successful save, clear the dirty flag once per result.
+  const [seenAt, setSeenAt] = useState(state.at);
+  if (state.at !== seenAt) {
+    setSeenAt(state.at);
     if (state.ok) {
       setDirty(false);
       if (state.status) setStatus(state.status);
     }
-  }, [state.ok, state.at, state.status]);
+  }
 
   // Warn before leaving with unsaved changes, like WordPress.
   useEffect(() => {

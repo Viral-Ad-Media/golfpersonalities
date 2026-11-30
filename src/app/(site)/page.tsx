@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { connection } from "next/server";
 import { PostCard } from "@/components/PostCard";
-import { getCategories, getLatestPosts } from "@/lib/posts";
+import { getCategories, getLatestPosts, getPrimaryCategories } from "@/lib/posts";
 
 export default async function HomePage() {
   await connection();
   const [posts, categories] = await Promise.all([getLatestPosts(10), getCategories()]);
   const [lead, ...rest] = posts;
+  const cats = await getPrimaryCategories(posts.map((p) => p.id));
 
   return (
     <>
@@ -21,7 +22,7 @@ export default async function HomePage() {
           </p>
           {categories.length > 0 && (
             <ul className="mt-8 flex flex-wrap gap-2">
-              {categories.map((c) => (
+              {categories.filter((c) => c.count > 0).map((c) => (
                 <li key={c.id}>
                   <Link
                     href={`/category/${c.slug}`}
@@ -46,12 +47,12 @@ export default async function HomePage() {
           <>
             {lead && (
               <div className="mb-10 grid gap-6">
-                <PostCard post={lead} priority featured />
+                <PostCard post={lead} priority featured category={cats.get(lead.id)} />
               </div>
             )}
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {rest.map((p) => (
-                <PostCard key={p.id} post={p} />
+                <PostCard key={p.id} post={p} category={cats.get(p.id)} />
               ))}
             </div>
             <div className="mt-10 text-center">

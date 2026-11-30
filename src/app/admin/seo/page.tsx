@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { and, eq, ne } from "drizzle-orm";
+import { and, ne } from "drizzle-orm";
 import Link from "next/link";
 import { db } from "@/db";
 import { post } from "@/db/schema";

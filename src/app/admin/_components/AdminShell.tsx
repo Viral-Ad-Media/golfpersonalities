@@ -4,6 +4,8 @@ import {
   ChevronLeft,
   FileText,
   Gauge,
+  Paintbrush,
+  Wrench,
   Image as ImageIcon,
   Library,
   Menu,
@@ -17,7 +19,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { authClient } from "@/lib/auth-client";
 
 type Sub = { href: string; label: string; match?: RegExp };
@@ -37,7 +39,11 @@ export function AdminShell({
   const path = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
-  useEffect(() => setOpen(false), [path]);
+  const [lastPath, setLastPath] = useState(path);
+  if (path !== lastPath) {
+    setLastPath(path);
+    setOpen(false);
+  }
 
   const editor = user.role === "admin" || user.role === "editor";
   const items: Item[] = [
@@ -100,6 +106,16 @@ export function AdminShell({
     ...(user.role === "admin"
       ? [
           {
+            href: "/admin/appearance/menus",
+            label: "Appearance",
+            icon: <Paintbrush />,
+            match: /^\/admin\/appearance/,
+            sub: [
+              { href: "/admin/appearance/menus", label: "Menus", match: /^\/admin\/appearance\/menus/ },
+              { href: "/admin/appearance/widgets", label: "Widgets", match: /^\/admin\/appearance\/widgets/ },
+            ],
+          },
+          {
             href: "/admin/users",
             label: "Users",
             icon: <Users />,
@@ -108,6 +124,16 @@ export function AdminShell({
               { href: "/admin/users", label: "All Users", match: /^\/admin\/users(\/[^/]+)?$/ },
               { href: "/admin/users/new", label: "Add New User", match: /^\/admin\/users\/new$/ },
               { href: "/admin/profile", label: "Profile", match: /^\/admin\/profile$/ },
+            ],
+          },
+          {
+            href: "/admin/tools/import",
+            label: "Tools",
+            icon: <Wrench />,
+            match: /^\/admin\/tools/,
+            sub: [
+              { href: "/admin/tools/import", label: "Import", match: /^\/admin\/tools\/import/ },
+              { href: "/admin/tools/export", label: "Export", match: /^\/admin\/tools\/export/ },
             ],
           },
           {

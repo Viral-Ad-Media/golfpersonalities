@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Outfit } from "next/font/google";
 import { SITE_URL } from "@/lib/format";
 import "./globals.css";
+import "./blocks.css";
 
 const body = Inter({ variable: "--font-body", subsets: ["latin"] });
 const heading = Outfit({ variable: "--font-heading", subsets: ["latin"], weight: ["500", "700", "800"] });

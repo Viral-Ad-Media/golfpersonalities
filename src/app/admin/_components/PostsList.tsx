@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, ilike, inArray, ne, or, sql, type SQL } from "drizzle-orm";
+import { and, asc, eq, ilike, inArray, ne, or, sql, type SQL } from "drizzle-orm";
 import Link from "next/link";
 import { db } from "@/db";
 import { category, comment, post, postCategory, postTag, tag } from "@/db/schema";

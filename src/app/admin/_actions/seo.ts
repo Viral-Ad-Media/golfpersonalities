@@ -25,7 +25,7 @@ function normSource(s: string) {
   return v.replace(/\/+$/, "") || "/";
 }
 
-export async function saveRedirect(_prev: { error?: string; ok?: boolean }, fd: FormData) {
+export async function saveRedirect(_prev: { error?: string; ok?: boolean }, fd: FormData): Promise<{ error?: string; ok?: boolean }> {
   await requireEditor();
   const id = Number(fd.get("id")) || null;
   const source = normSource(String(fd.get("source") ?? ""));
