@@ -1,0 +1,117 @@
+/* Content blocks inserted by the editor. Used on the site and in the dashboard editor. */
+
+/* ---------- Affiliate product box ---------- */
+.aff-box {
+  --aff: #2f8a22;
+  --aff-ink: #fff;
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  margin: 1.75em 0;
+  padding: 1.25rem;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-top: 4px solid var(--aff);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 24px -12px rgba(20, 59, 15, 0.25);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  position: relative;
+}
+.aff-accent-green { --aff: #2f8a22; }
+.aff-accent-blue { --aff: #2563eb; }
+.aff-accent-orange { --aff: #ea7a0c; }
+.aff-accent-red { --aff: #d62d2d; }
+.aff-accent-black { --aff: #1f2a1d; }
+.aff-accent-gold { --aff: #c49a12; --aff-ink: #1f2a1d; }
+.aff-box .aff-media { position: relative; flex: 0 0 auto; width: 200px; }
+.aff-img-small .aff-media { width: 130px; }
+.aff-img-large .aff-media { width: 280px; }
+.aff-box .aff-media img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: #f7f8f6; border-radius: 10px; margin: 0 !important; display: block; }
+.aff-box .aff-badge { display: inline-block; background: var(--aff); color: var(--aff-ink); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.25em 0.7em; border-radius: 999px; }
+.aff-box .aff-media .aff-badge { position: absolute; top: -10px; left: -6px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); }
+.aff-box .aff-body { flex: 1; min-width: 0; }
+.aff-box p { margin: 0 0 0.5em !important; }
+.aff-box .aff-title { font-size: 1.2rem; font-weight: 800; line-height: 1.3; }
+.aff-box .aff-title a { color: inherit !important; text-decoration: none !important; }
+.aff-box .aff-title a:hover { color: var(--aff) !important; }
+.aff-box .aff-stars { color: #f5a623; letter-spacing: 0.08em; }
+.aff-box .aff-score { color: #54595f; font-size: 0.85em; }
+.aff-box .aff-price strong { font-size: 1.25rem; color: var(--aff); }
+.aff-accent-gold .aff-price strong { color: #8a6b05; }
+.aff-box .aff-price s { color: #888; margin-left: 0.25em; }
+.aff-box .aff-desc { color: #3c443a; }
+.aff-box ul.aff-pros, .aff-box ul.aff-cons { list-style: none !important; padding: 0 !important; margin: 0.5em 0 !important; }
+.aff-box ul.aff-pros li, .aff-box ul.aff-cons li { padding-left: 1.6em !important; position: relative; margin: 0.2em 0 !important; }
+.aff-box ul.aff-pros li::before { content: "✓"; position: absolute; left: 0; color: #2f8a22; font-weight: 800; }
+.aff-box ul.aff-cons li::before { content: "✕"; position: absolute; left: 0; color: #d62d2d; font-weight: 800; }
+.aff-box .aff-cta { margin-top: 0.9em !important; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.aff-box a.aff-button { display: inline-flex; align-items: center; justify-content: center; padding: 0.7em 1.4em; font-weight: 800; text-decoration: none !important; background: var(--aff); color: var(--aff-ink) !important; border: 2px solid var(--aff); border-radius: 8px; transition: transform 0.15s, filter 0.15s; }
+.aff-box a.aff-button:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.aff-box a.aff-button-alt { background: transparent; color: var(--aff) !important; }
+.aff-btn-outline a.aff-button { background: transparent; color: var(--aff) !important; }
+.aff-btn-outline a.aff-button-alt { background: var(--aff); color: var(--aff-ink) !important; }
+.aff-btn-pill a.aff-button { border-radius: 999px; }
+.aff-vertical { flex-direction: column; align-items: stretch; max-width: 380px; }
+.aff-vertical .aff-media { width: 100% !important; }
+.aff-align-center.aff-vertical { margin-left: auto; margin-right: auto; text-align: center; }
+.aff-align-center .aff-cta { justify-content: center; }
+.aff-align-center ul.aff-pros, .aff-align-center ul.aff-cons { display: inline-block; text-align: left; }
+.aff-compact { padding: 0.75rem 1rem; align-items: center; gap: 1rem; }
+.aff-compact .aff-media { width: 84px !important; }
+.aff-compact .aff-media .aff-badge { display: none; }
+.aff-compact .aff-desc, .aff-compact ul.aff-pros, .aff-compact ul.aff-cons { display: none; }
+.aff-compact .aff-body { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; }
+.aff-compact .aff-title { flex: 1 1 100%; font-size: 1.05rem; }
+.aff-compact .aff-cta { margin: 0 0 0 auto !important; }
+@media (max-width: 600px) {
+  .aff-box:not(.aff-compact) { flex-direction: column; }
+  .aff-box:not(.aff-compact) .aff-media { width: 100% !important; }
+}
+
+/* ---------- Gallery ---------- */
+.wp-gallery { display: grid; gap: 0.75rem; margin: 1.5em 0; grid-template-columns: repeat(3, 1fr); }
+.wp-gallery.cols-1 { grid-template-columns: 1fr; }
+.wp-gallery.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.wp-gallery.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.wp-gallery.cols-5 { grid-template-columns: repeat(5, 1fr); }
+.wp-gallery.cols-6 { grid-template-columns: repeat(6, 1fr); }
+.wp-gallery figure { margin: 0 !important; }
+.wp-gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin: 0 !important; border-radius: 10px; }
+.wp-gallery figcaption { font-size: 0.8rem; color: #54595f; text-align: center; margin-top: 0.3em; }
+@media (max-width: 600px) { .wp-gallery { grid-template-columns: repeat(2, 1fr) !important; } }
+
+/* ---------- Columns ---------- */
+.wp-columns { display: grid; gap: 1.5rem; margin: 1.5em 0; }
+.wp-columns.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.wp-columns.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.wp-columns.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.wp-column > :first-child { margin-top: 0; }
+@media (max-width: 700px) { .wp-columns { grid-template-columns: 1fr !important; } }
+
+/* ---------- Buttons ---------- */
+.wp-buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5em 0; }
+.wp-buttons.align-center { justify-content: center; }
+.wp-buttons.align-right { justify-content: flex-end; }
+a.wp-btn { --b: #2f8a22; display: inline-block; padding: 0.7em 1.5em; border-radius: 999px; font-weight: 700; text-decoration: none !important; border: 2px solid var(--b); transition: filter 0.15s; }
+a.wp-btn:hover { filter: brightness(1.1); }
+a.wp-btn-fill { background: var(--b); color: #fff !important; }
+a.wp-btn-outline { background: transparent; color: var(--b) !important; }
+.wp-btn-blue { --b: #2563eb; }
+.wp-btn-orange { --b: #ea7a0c; }
+.wp-btn-red { --b: #d62d2d; }
+.wp-btn-black { --b: #1f2a1d; }
+.wp-btn-gold { --b: #c49a12; }
+
+/* ---------- Embeds ---------- */
+.wp-embed { margin: 1.5em 0; }
+.wp-embed iframe { width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; }
+
+/* ---------- Tables ---------- */
+.entry-content table { width: 100%; border-collapse: collapse; }
+.entry-content th, .entry-content td { border: 1px solid #dcdcde; padding: 0.5em 0.75em; }
+
+/* ---------- Editor: locked blocks ---------- */
+.wpa .visual [contenteditable="false"] { cursor: pointer; outline: 1px dashed transparent; }
+.wpa .visual [contenteditable="false"]:hover { outline-color: #2271b1; }
+.wpa .visual .aff-box a, .wpa .visual .wp-buttons a { pointer-events: none; }

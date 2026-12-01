@@ -18,7 +18,7 @@ import { XMLParser } from "fast-xml-parser";
 import { db } from "../src/db";
 import { category, post, postCategory } from "../src/db/schema";
 import { makeExcerpt, relativizeSiteUrls, sanitizePostHtml } from "../src/lib/sanitize";
-import { cleanWpContent, elementorToHtml } from "./wp/content";
+import { cleanWpContent, elementorToHtml } from "../src/lib/wp-content";
 import { detectPrefix, readWpTables } from "./wp/sql";
 
 type Imported = {
@@ -163,7 +163,7 @@ async function main() {
   let updated = 0;
 
   for (const p of imported) {
-    const content = sanitizePostHtml(p.content);
+    const content = sanitizePostHtml(p.content, { forceNofollow: true });
     for (const [, host] of content.matchAll(/href="https?:\/\/([^/"]+)/g)) externalHosts.set(host, (externalHosts.get(host) ?? 0) + 1);
 
     const values = {

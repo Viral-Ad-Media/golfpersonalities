@@ -17,10 +17,11 @@ export function SignInForm() {
     const { error } = await authClient.signIn.email({
       email: String(form.get("email")),
       password: String(form.get("password")),
+      rememberMe: form.get("remember") === "1",
     });
     setPending(false);
     if (error) {
-      setError(error.message || error.statusText || "Sign in failed. Check your email and password.");
+      setError(error.message || error.statusText || "The email or password you entered is incorrect.");
       return;
     }
     router.push("/admin");
@@ -28,19 +29,26 @@ export function SignInForm() {
   }
 
   return (
-    <form method="post" onSubmit={onSubmit} className="mt-6 space-y-4">
-      <label className="block">
-        <span className="text-sm font-medium">Email</span>
-        <input name="email" type="email" required autoComplete="email" className="input mt-1" />
-      </label>
-      <label className="block">
-        <span className="text-sm font-medium">Password</span>
-        <input name="password" type="password" required autoComplete="current-password" className="input mt-1" />
-      </label>
-      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
-      <button disabled={pending} className="btn-primary w-full">
-        {pending ? "Signing in…" : "Sign in"}
-      </button>
-    </form>
+    <>
+      {error && (
+        <p className="msg error" role="alert">
+          <strong>Error:</strong> {error}
+        </p>
+      )}
+      <form method="post" onSubmit={onSubmit} name="loginform">
+        <label htmlFor="user_login">Email Address</label>
+        <input id="user_login" name="email" type="email" required autoComplete="email" />
+        <label htmlFor="user_pass">Password</label>
+        <input id="user_pass" name="password" type="password" required autoComplete="current-password" />
+        <div className="row">
+          <label style={{ fontSize: 13, margin: 0 }}>
+            <input type="checkbox" name="remember" value="1" defaultChecked /> Remember Me
+          </label>
+          <button disabled={pending} className="submit">
+            {pending ? "Logging in…" : "Log In"}
+          </button>
+        </div>
+      </form>
+    </>
   );
 }

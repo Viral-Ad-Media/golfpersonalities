@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { PostCard } from "@/components/PostCard";
-import { getCategoryBySlug, getPostsInCategory } from "@/lib/posts";
+import { Archive } from "@/components/Archive";
+import { getCategoryBySlug, getPostsInCategory, getPrimaryCategories } from "@/lib/posts";
+import { getSettings } from "@/lib/settings";
 
 export async function generateMetadata({ params }: PageProps<"/category/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const cat = await getCategoryBySlug(slug);
-  return cat ? { title: cat.name, alternates: { canonical: `/category/${cat.slug}` } } : {};
+  const [cat, s] = await Promise.all([getCategoryBySlug(slug), getSettings()]);
+  if (!cat) return {};
+  const posts = await getPostsInCategory(cat.id);
+  return {
+    title: { absolute: `${cat.name} Articles ${s.titleSeparator} ${s.siteTitle}` },
+    description: cat.description || `Every ${cat.name} article on ${s.siteTitle}: player profiles, stories and guides.`,
+    alternates: { canonical: `/category/${cat.slug}` },
+    robots: s.noindexEmptyTaxonomies && posts.length === 0 ? { index: false, follow: true } : undefined,
+  };
 }
 
 export default async function CategoryPage({ params }: PageProps<"/category/[slug]">) {
@@ -16,21 +24,6 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
   const cat = await getCategoryBySlug(slug);
   if (!cat) notFound();
   const posts = await getPostsInCategory(cat.id);
-
-  return (
-    <div className="mx-auto max-w-6xl px-4 py-12">
-      <p className="text-sm font-semibold tracking-widest text-brand-600 uppercase">Category</p>
-      <h1 className="mt-2 font-display text-4xl font-extrabold">{cat.name}</h1>
-      {cat.description && <p className="mt-3 max-w-2xl text-muted">{cat.description}</p>}
-      {posts.length === 0 ? (
-        <p className="mt-8 text-muted">No published articles in this category yet.</p>
-      ) : (
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.map((p) => (
-            <PostCard key={p.id} post={p} />
-          ))}
-        </div>
-      )}
-    </div>
-  );
+  const cats = await getPrimaryCategories(posts.map((p) => p.id));
+  return <Archive kind="Category" name={cat.name} description={cat.description} posts={posts} cats={cats} />;
 }
