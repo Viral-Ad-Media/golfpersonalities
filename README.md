@@ -109,3 +109,9 @@ The build itself doesn't need a database, so it succeeds even before the variabl
 | `npm run create-admin` | Creates or resets an admin user (reads the password from `ADMIN_PASSWORD` or prompts for it) |
 | `npm run import:wp` | Imports a WordPress `.sql` or `.xml` export |
 | `npm run seo:audit` | Scores every article and prints before/after scores (`-- --md file.md` writes a report) |
+
+## Automation API
+
+`/api/automation` is a small JSON API for scheduled jobs: list and read articles, add affiliate products, update an article body, save a new draft, and refresh cached pages. It is off until `AUTOMATION_TOKEN` is set (32+ characters, `openssl rand -hex 32`); callers send `Authorization: Bearer <token>`.
+
+It never publishes, unpublishes, deletes or renames anything. Body updates return the previous body, and a body more than 40% shorter than the current one is refused unless `allowShrink` is sent. The routes are listed at the top of `src/lib/automation/handler.ts`, which is the same file in every site in the network; `src/lib/automation/site.ts` holds what is specific to this site.
