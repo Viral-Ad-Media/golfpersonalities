@@ -277,12 +277,13 @@ export function SeoBox({
         </div>
         <div className="rm-field">
           <label htmlFor="ogImage">Social image URL</label>
-          <input id="ogImage" type="text" value={fields.ogImage} placeholder={input.featuredImage ?? "/wp-content/uploads/…"} onChange={(e) => setField("ogImage", e.target.value)} />
+          <input id="ogImage" type="text" value={fields.ogImage} placeholder="Leave empty to use the branded share card" onChange={(e) => setField("ogImage", e.target.value)} aria-describedby="ogImage-hint" />
+          <p id="ogImage-hint" className="description">Empty: Facebook, X and LinkedIn get a Golf Personalities card with the title and featured image (shown below after saving).</p>
         </div>
         <div className="rm-snippet" style={{ marginTop: 14, padding: 0, overflow: "hidden" }}>
-          {(fields.ogImage || input.featuredImage) && (
+          {(fields.ogImage || input.slug) && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={fields.ogImage || input.featuredImage || ""} alt="" style={{ width: "100%", aspectRatio: "1.91", objectFit: "cover", display: "block" }} />
+            <img src={fields.ogImage || `/og/${encodeURIComponent(input.slug)}`} alt="" style={{ width: "100%", aspectRatio: "1.91", objectFit: "cover", display: "block" }} />
           )}
           <div style={{ padding: "10px 12px", background: "#f0f2f5" }}>
             <div style={{ fontSize: 12, color: "#606770", textTransform: "uppercase" }}>{host}</div>

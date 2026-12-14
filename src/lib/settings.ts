@@ -14,7 +14,7 @@ export const DEFAULT_SETTINGS = {
   commentRequireNameEmail: true,
   discourageSearchEngines: false,
   titleSeparator: "|",
-  defaultOgImage: "/wp-content/uploads/2026/09/golfpersonalities.jpg",
+  defaultOgImage: "/og-default.png",
   defaultSchemaType: "BlogPosting",
   organizationName: "Golf Personalities",
   twitterHandle: "",

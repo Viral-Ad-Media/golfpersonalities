@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Archive } from "@/components/Archive";
 import { getCategoryBySlug, getPostsInCategory, getPrimaryCategories } from "@/lib/posts";
+import { siteSocial } from "@/lib/seo/meta";
 import { getSettings } from "@/lib/settings";
 
 export async function generateMetadata({ params }: PageProps<"/category/[slug]">): Promise<Metadata> {
@@ -11,6 +12,7 @@ export async function generateMetadata({ params }: PageProps<"/category/[slug]">
   if (!cat) return {};
   const posts = await getPostsInCategory(cat.id);
   return {
+    ...siteSocial(s, { title: `${cat.name} Articles ${s.titleSeparator} ${s.siteTitle}`, description: cat.description || `Every ${cat.name} article on ${s.siteTitle}: player profiles, stories and guides.`, url: `/category/${cat.slug}` }),
     title: { absolute: `${cat.name} Articles ${s.titleSeparator} ${s.siteTitle}` },
     description: cat.description || `Every ${cat.name} article on ${s.siteTitle}: player profiles, stories and guides.`,
     alternates: { canonical: `/category/${cat.slug}` },

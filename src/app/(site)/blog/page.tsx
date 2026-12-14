@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PostCard } from "@/components/PostCard";
 import { SITE_URL } from "@/lib/format";
 import { countPublished, getCategories, getCategoryCovers, getLatestPosts, getPrimaryCategories, getTags } from "@/lib/posts";
+import { siteSocial } from "@/lib/seo/meta";
 import { getSettings } from "@/lib/settings";
 
 export async function generateMetadata({ searchParams }: PageProps<"/blog">): Promise<Metadata> {
@@ -14,9 +15,12 @@ export async function generateMetadata({ searchParams }: PageProps<"/blog">): Pr
   const s = await getSettings();
   const q = typeof sp.s === "string" ? sp.s : "";
   const page = Number(sp.page) || 1;
+  const title = q ? `Search results for “${q}” ${s.titleSeparator} ${s.siteTitle}` : `Golf Blog: Player Profiles, Stories & Gear Guides ${s.titleSeparator} ${s.siteTitle}`;
+  const description = "Read the Golf Personalities blog: in-depth profiles of PGA and LPGA stars, their families and careers, plus honest guides to golf equipment and the 19th hole.";
   return {
-    title: { absolute: q ? `Search results for “${q}” ${s.titleSeparator} ${s.siteTitle}` : `Golf Blog: Player Profiles, Stories & Gear Guides ${s.titleSeparator} ${s.siteTitle}` },
-    description: "Read the Golf Personalities blog: in-depth profiles of PGA and LPGA stars, their families and careers, plus honest guides to golf equipment and the 19th hole.",
+    ...siteSocial(s, { title, description, url: "/blog" }),
+    title: { absolute: title },
+    description,
     alternates: { canonical: page > 1 ? `/blog?page=${page}` : "/blog" },
     robots: q ? { index: false, follow: true } : undefined,
   };
