@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Archive } from "@/components/Archive";
 import { getPostsInTag, getPrimaryCategories, getTagBySlug } from "@/lib/posts";
+import { siteSocial } from "@/lib/seo/meta";
 import { getSettings } from "@/lib/settings";
 
 export async function generateMetadata({ params }: PageProps<"/tag/[slug]">): Promise<Metadata> {
@@ -11,6 +12,7 @@ export async function generateMetadata({ params }: PageProps<"/tag/[slug]">): Pr
   if (!t) return {};
   const posts = await getPostsInTag(t.id);
   return {
+    ...siteSocial(s, { title: `${t.name} ${s.titleSeparator} ${s.siteTitle}`, description: t.description || `Articles about ${t.name} on ${s.siteTitle}.`, url: `/tag/${t.slug}` }),
     title: { absolute: `${t.name} ${s.titleSeparator} ${s.siteTitle}` },
     description: t.description || `Articles about ${t.name} on ${s.siteTitle}.`,
     alternates: { canonical: `/tag/${t.slug}` },

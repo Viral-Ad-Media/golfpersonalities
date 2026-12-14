@@ -21,7 +21,7 @@ export default async function Titles() {
           { key: "titleSeparator", label: "Separator Character", type: "select", value: s.titleSeparator, options: [["|", "|"], ["-", "-"], ["–", "–"], ["•", "•"], ["·", "·"], [">", ">"], ["»", "»"]], help: "Used between the post title and the site name: Post title | Golf Personalities." },
           { key: "organizationName", label: "Organization name", type: "text", value: s.organizationName, help: "Publisher name in the JSON-LD schema." },
           { key: "defaultSchemaType", label: "Default schema for posts", type: "select", value: s.defaultSchemaType, options: [["BlogPosting", "Blog Post"], ["Article", "Article"], ["NewsArticle", "News Article"]] },
-          { key: "defaultOgImage", label: "Default social image", type: "text", value: s.defaultOgImage, className: "large-text", help: "Used when a post has no featured image or social image." },
+          { key: "defaultOgImage", label: "Default social image", type: "text", value: s.defaultOgImage, className: "large-text", help: "1200×630 image for the home, blog, category and tag pages. Posts get their own generated card unless a social image is set on the post." },
           { key: "twitterHandle", label: "X / Twitter username", type: "text", value: s.twitterHandle, help: "Without the @." },
           { key: "noindexEmptyTaxonomies", label: "Noindex empty archives", type: "checkbox", value: s.noindexEmptyTaxonomies, text: "Add noindex to category and tag pages with no posts" },
         ]}

@@ -50,5 +50,5 @@ export async function proxy(req: NextRequest, event: NextFetchEvent) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/|api/|admin|media/|sign-in|setup|favicon.ico|wp-content/).*)"],
+  matcher: ["/((?!_next/|api/|admin|media/|sign-in|setup|favicon.ico|icon.svg|apple-icon|manifest.webmanifest|icons/|og/|og-default.png|wp-content/).*)"],
 };

@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
     // been made. The default is far shorter, so the same images were regenerated all month.
     minimumCacheTTL: 2678400,
   },
+  // The share-card route reads its fonts and the brand mark from disk.
+  outputFileTracingIncludes: {
+    "/og/[slug]": ["./src/lib/og/fonts/*.woff", "./brand/mark.svg"],
+  },
   turbopack: {
     rules: {
       "*.css": {

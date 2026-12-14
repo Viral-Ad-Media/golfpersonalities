@@ -21,10 +21,27 @@ export function describe(p: Post) {
   return p.seoDescription || p.excerpt || (p.content ? makeExcerpt(p.content, 28) : undefined);
 }
 
+/** The branded share card for a post. The version makes each edit a new, long-cacheable URL. */
+export function ogCardUrl(p: Pick<Post, "slug" | "updatedAt">) {
+  return `/og/${encodeURIComponent(p.slug)}?v=${p.updatedAt.getTime().toString(36)}`;
+}
+
+/** Default Open Graph / X image fields for pages without a post (home, blog, archives). */
+export function siteSocial(s: Settings, page: { title: string; description?: string; url: string }): Pick<Metadata, "openGraph" | "twitter"> {
+  const images = [{ url: s.defaultOgImage, width: 1200, height: 630, alt: s.siteTitle }];
+  return {
+    openGraph: { type: "website", siteName: s.siteTitle, locale: "en_US", url: page.url, title: page.title, description: page.description, images },
+    twitter: { card: "summary_large_image", title: page.title, description: page.description, images: [s.defaultOgImage], site: s.twitterHandle ? `@${s.twitterHandle.replace(/^@/, "")}` : undefined },
+  };
+}
+
 export function postMetadata(p: Post, s: Settings): Metadata {
   const description = describe(p);
   const title = p.seoTitle || fullTitle(p.title, s);
-  const image = p.ogImage || p.featuredImage || s.defaultOgImage;
+  // A social image set in the editor wins; otherwise the generated card (title + featured image).
+  const image = p.ogImage
+    ? { url: p.ogImage, alt: p.featuredImageAlt || p.title }
+    : { url: ogCardUrl(p), width: 1200, height: 630, alt: p.title };
   const url = `/${p.slug}`;
   return {
     title: { absolute: title },
@@ -41,14 +58,14 @@ export function postMetadata(p: Post, s: Settings): Metadata {
       publishedTime: p.publishedAt?.toISOString(),
       modifiedTime: p.updatedAt.toISOString(),
       authors: p.authorName ? [p.authorName] : undefined,
-      images: image ? [{ url: image, alt: p.featuredImageAlt || p.title }] : undefined,
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: p.ogTitle || title,
       description: p.ogDescription || description,
-      images: image ? [image] : undefined,
-      site: s.twitterHandle || undefined,
+      images: [image.url],
+      site: s.twitterHandle ? `@${s.twitterHandle.replace(/^@/, "")}` : undefined,
     },
   };
 }
@@ -67,7 +84,7 @@ export function postJsonLd(p: Post, s: Settings, categories: { name: string; slu
   ];
   const type = p.schemaType || (p.type === "page" ? "WebPage" : s.defaultSchemaType);
   const graph: Record<string, unknown>[] = [
-    { "@type": "Organization", "@id": orgId, name: s.organizationName, url: `${SITE_URL}/`, logo: { "@type": "ImageObject", url: abs(s.defaultOgImage) } },
+    { "@type": "Organization", "@id": orgId, name: s.organizationName, url: `${SITE_URL}/`, logo: { "@type": "ImageObject", url: abs("/icons/icon-512.png"), width: 512, height: 512 } },
     {
       "@type": "WebSite",
       "@id": siteId,
